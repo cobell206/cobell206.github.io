@@ -9,4 +9,5 @@ My home page: plain HTML, CSS and JavaScript, no build step and no dependencies.
   solid the air meets. Without WebGL 2 the page shows `images/tunnel.webp`, a still from the same solver.
 
 The house and condo are captured from [Model Home](https://github.com/cobell206/model-home). The Baja car is built from
-the frame, suspension and driver geometry of my Baja design tool, with the wheels at full droop.
+the frame, suspension and driver geometry of my
+[Baja design tool](https://github.com/superdupercolin/sae-baja-simulation), with the wheels at full droop.
