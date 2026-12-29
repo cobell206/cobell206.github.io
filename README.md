@@ -1,5 +1,12 @@
 # cobell206.github.io
 
-My home page: plain HTML and CSS, no build step. Edit `index.html` and `style.css`, and open `index.html` in a browser to see it.
+My home page: plain HTML, CSS and JavaScript, no build step and no dependencies. Serve the folder to see it, for example
+`python3 -m http.server`, since browsers don't load modules from a file.
 
-The house and condo images are captured from [Model Home](https://github.com/cobell206/model-home) with a transparent background.
+- `index.html`, `style.css`: the page.
+- `page.js`: the depth effects, the PDF reader, and when the wind tunnel runs.
+- `skier.js`: the wind tunnel, a 2D lattice Boltzmann flow solver in WebGL 2, and the skier, whose drawing is also the
+  solid the air meets. Without WebGL 2 the page shows `images/tunnel.webp`, a still from the same solver.
+
+The house and condo are captured from [Model Home](https://github.com/cobell206/model-home). The Baja car is built from
+the frame, suspension and driver geometry of my Baja design tool, with the wheels at full droop.
