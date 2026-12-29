@@ -107,7 +107,7 @@ vec4 cubic(vec2 uv){vec2 x=uv*M-.5,i=floor(x),f=x-i;vec2 w0=f*(-.5+f*(1.-.5*f)),
 void main(){vec2 k=vec2(N)/M,x=gl_FragCoord.xy*k;
  if(texelFetch(solid,ivec2(x),0).r>.5||x.y<ground){o=vec4(0);return;}
  vec2 h=x-.5*dt*vel(x);vec2 s=x-dt*vel(h);o=cubic(s/vec2(N))*.9982;
- if(s.x<2.5){float y=(x.y-ground)/11.5,q=abs(fract(y)-.5);o=vec4(smoothstep(.30,.12,q),smoothstep(.30,.12,q)*mod(floor(y),2.),0,1);}}`;
+ if(s.x<2.5){float y=(x.y-ground)/11.5,q=abs(fract(y)-.5);float d=1.-smoothstep(.12,.30,q);o=vec4(d,d*mod(floor(y),2.),0,1);}}`;
 const SHOW = HEAD + `
 uniform sampler2D C,D,solid;uniform ivec2 N;uniform vec2 R,at;uniform float U,ground,tilt,zoom;out vec4 o;` + VEL + `
 float rnd(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
@@ -231,13 +231,25 @@ export function startTunnel(view, art, { onready } = {}) {
     }
     advance(Math.max(2, Math.round(per * Math.min(ms, 34) / 16.7))); draw();
   }
-  view.addEventListener('webglcontextlost', () => { cancelAnimationFrame(raf); raf = 0; });
+  let lost = false;                                               // a lost context is not coming back: the page falls back to the still
+  view.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; cancelAnimationFrame(raf); raf = 0; view.dispatchEvent(new Event('tunnellost')); });
   onready?.();
   return {
-    play() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } },
+    play() { if (!raf && !lost) { last = 0; raf = requestAnimationFrame(frame); } },
     pause() { cancelAnimationFrame(raf); raf = 0; },
     stand(on) { goal = on ? 1 : 0; },
-    run(n) { size(); for (let q = 0; q < n; q++) advance(12); draw(); },   // for stills
+    run(n) {                                                      // for stills: a few passes a tick, so a phone is not stalled in one burst
+      size();
+      return new Promise((done) => {
+        const burst = () => {
+          if (lost || raf) return done();
+          for (let q = 0; q < 24 && n > 0; q++, n--) advance(12);
+          if (n > 0) return requestAnimationFrame(burst);
+          draw(); done();
+        };
+        burst();
+      });
+    },
     get playing() { return !!raf; },
   };
 }

@@ -25,26 +25,31 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
 }
 addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue); still.addEventListener('change', queue); queue();
 
-// ---- the wind tunnel: built when it comes near, and only running while it is on screen
-const section = document.querySelector('.tunnel'), run = $('run'), poseButton = $('pose');
-let tunnel, wanted = !still.matches, near = false, standing = false;
+// ---- the wind tunnel: built when it comes near, and only running while the picture itself is on screen
+const section = document.querySelector('.tunnel'), run = $('run'), poseButton = $('pose'), controls = document.querySelector('.controls');
+const text = $('tunnel-text'), stillText = 'A real flow simulation. This browser can’t run it live, so here is a picture from one.';
+let tunnel, failed = false, wanted = !still.matches, near = false, standing = false;
 function sync() {
   if (!tunnel) return;
   if (wanted && near && !document.hidden) tunnel.play(); else tunnel.pause();
   run.textContent = wanted ? 'Pause' : 'Play';
 }
-new IntersectionObserver(([e]) => {
-  near = e.isIntersecting;
-  if (near && tunnel === undefined) {
-    tunnel = startTunnel($('air'), $('skier'));
-    if (tunnel) { section.classList.add('live'); tunnel.run(still.matches ? 420 : 1); }
-    else {                                                  // no GPU support: the picture stays
-      $('tunnel-text').textContent = 'A real flow simulation. This browser can’t run it live, so here is a picture from one.';
-      document.querySelector('.controls').hidden = true;
-    }
-  }
+function fallBack() {                                         // no GPU support, or the context was lost: the picture stays
+  failed = true; section.classList.remove('live'); text.textContent = stillText; controls.hidden = true; tunnel?.pause();
+}
+const latest = (entries) => entries[entries.length - 1];
+new IntersectionObserver((entries) => {
+  if (!latest(entries).isIntersecting || tunnel !== undefined) return;
+  tunnel = startTunnel($('air'), $('skier'));
+  if (!tunnel) { fallBack(); return; }
+  $('air').addEventListener('tunnellost', fallBack);
+  text.textContent = 'This is a real flow simulation, running on your device right now. Stand the skier up and watch the wake grow.';
+  controls.hidden = false;
+  tunnel.run(still.matches ? 420 : 1).then(() => { if (!failed) section.classList.add('live'); });
   sync();
 }, { rootMargin: '120px' }).observe(section);
+new IntersectionObserver((entries) => { near = latest(entries).isIntersecting; sync(); }).observe(document.querySelector('.window'));
+still.addEventListener('change', () => { if (still.matches) { wanted = false; sync(); } });
 document.addEventListener('visibilitychange', sync);
 run.addEventListener('click', () => { wanted = !wanted; sync(); });
 poseButton.addEventListener('click', () => {
