@@ -11,3 +11,5 @@ My home page: plain HTML, CSS and JavaScript, no build step and no dependencies.
 The house and condo are captured from [Model Home](https://github.com/cobell206/model-home). The Baja car is built from
 the frame, suspension and driver geometry of my
 [Baja design tool](https://github.com/superdupercolin/sae-baja-simulation), with the wheels at full droop.
+
+`heat-sink-designer/` redirects the old address of [Analysis Hub](https://github.com/cobell206/analysis-hub).
