@@ -27,7 +27,7 @@ addEventListener('scroll', queue, { passive: true }); addEventListener('resize',
 
 // ---- the wind tunnel: built when it comes near, and only running while the picture itself is on screen
 const section = document.querySelector('.tunnel'), run = $('run'), poseButton = $('pose'), controls = document.querySelector('.controls');
-const text = $('tunnel-text'), stillText = 'A real flow simulation. This browser can’t run it live, so here is a picture from one.';
+const text = $('tunnel-text'), stillText = 'A 2D airflow simulation. This browser can’t run it live, so this is a still.';
 let tunnel, failed = false, wanted = !still.matches, near = false, standing = false;
 function sync() {
   if (!tunnel) return;
@@ -43,7 +43,7 @@ new IntersectionObserver((entries) => {
   tunnel = startTunnel($('air'), $('skier'));
   if (!tunnel) { fallBack(); return; }
   $('air').addEventListener('tunnellost', fallBack);
-  text.textContent = 'This is a real flow simulation, running on your device right now. Stand the skier up and watch the wake grow.';
+  text.textContent = 'A 2D airflow simulation, running live in the browser. Standing up makes a bigger wake.';
   controls.hidden = false;
   tunnel.run(still.matches ? 420 : 1).then(() => { if (!failed) section.classList.add('live'); });
   sync();
