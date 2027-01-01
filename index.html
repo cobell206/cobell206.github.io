@@ -28,7 +28,7 @@
    <div class="card glass">
     <h2>Model Home</h2>
     <p>Turns a floor plan into a furnished 3D home you can walk through in a browser.</p>
-    <a class="go" href="https://cobell206.github.io/model-home/houses/garden/">Walk through the house</a>
+    <div class="actions"><a class="go" href="https://cobell206.github.io/model-home/houses/garden/" aria-label="Walk through the house">Walk through</a><a class="quiet" href="https://cobell206.github.io/model-home/">About</a><a class="quiet" href="https://github.com/cobell206/model-home">Code</a></div>
    </div>
   </section>
 
@@ -36,9 +36,8 @@
    <a class="model" tabindex="-1" href="https://cobell206.github.io/model-home/houses/condo/" aria-label="Walk through the condo"><img src="images/condo-2000.webp" srcset="images/condo-1000.webp 1000w, images/condo-2000.webp 2000w" sizes="(max-width: 48rem) 92vw, 52vw" width="2000" height="1493" loading="lazy" alt="Cutaway model of a one-bedroom condo with a balcony"></a>
    <div class="card glass">
     <h2>Condo</h2>
-    <p>A second Model Home example, with different curtains, furniture and finishes to try.</p>
-    <a class="go" href="https://cobell206.github.io/model-home/houses/condo/">Walk through the condo</a>
-    <p><a href="https://cobell206.github.io/model-home/">About the project</a> or <a href="https://github.com/cobell206/model-home">get the code</a></p>
+    <p>A second Model Home example, with furniture and finishes to swap.</p>
+    <div class="actions"><a class="go" href="https://cobell206.github.io/model-home/houses/condo/" aria-label="Walk through the condo">Walk through</a><a class="quiet" href="https://cobell206.github.io/model-home/">About</a><a class="quiet" href="https://github.com/cobell206/model-home">Code</a></div>
    </div>
   </section>
 
@@ -49,9 +48,17 @@
    </div>
    <div class="card glass">
     <h2>Baja car designer</h2>
-    <p>Suspension, drivetrain and frame design for a Baja SAE race car, with simulated drops, corners and hill climbs.</p>
-    <a class="go" href="https://superdupercolin.github.io/sae-baja-simulation/app/">Open the designer</a>
-    <p><a href="https://superdupercolin.github.io/sae-baja-simulation/">About the project</a> or <a href="https://github.com/superdupercolin/sae-baja-simulation">get the code</a></p>
+    <p>Suspension, drivetrain and frame design for a race car, with simulated jumps and corners.</p>
+    <div class="actions"><a class="go" href="https://superdupercolin.github.io/sae-baja-simulation/app/">Open the designer</a><a class="quiet" href="https://superdupercolin.github.io/sae-baja-simulation/">About</a><a class="quiet" href="https://github.com/superdupercolin/sae-baja-simulation">Code</a></div>
+   </div>
+  </section>
+
+  <section class="hub">
+   <a class="model" tabindex="-1" href="https://cobell206.github.io/analysis-hub/app/" aria-label="Open Analysis Hub"><img src="images/hub-2000.webp" srcset="images/hub-1000.webp 1000w, images/hub-2000.webp 2000w" sizes="(max-width: 48rem) 98vw, 66vw" width="2000" height="1000" loading="lazy" alt="A heat sink on a circuit board, colored from hot to cool"></a>
+   <div class="card glass">
+    <h2>Analysis Hub</h2>
+    <p>Calculators for heat sinks, beams, bolted joints and stress in metal parts.</p>
+    <div class="actions"><a class="go" href="https://cobell206.github.io/analysis-hub/app/">Open the app</a><a class="quiet" href="https://cobell206.github.io/analysis-hub/">About</a><a class="quiet" href="https://github.com/cobell206/analysis-hub">Code</a></div>
    </div>
   </section>
 
@@ -59,12 +66,12 @@
    <div class="window">
     <canvas id="air" role="img" aria-label="A cartoon skier in a wind tunnel, with lines of smoke curling into swirls behind them"></canvas>
     <canvas id="skier" aria-hidden="true"></canvas>
+    <button class="glass" id="run" type="button" hidden>Pause</button>
    </div>
    <div class="card glass">
-    <h2>Skier in a wind tunnel</h2>
+    <h2>Skier wind tunnel</h2>
     <p id="tunnel-text">A 2D airflow simulation.</p>
-    <div class="controls" hidden><button class="go" id="pose" type="button">Stand up</button><button class="quiet" id="run" type="button">Pause</button></div>
-    <p class="note">See also: <a href="https://cobell206.github.io/analysis-hub/">Analysis Hub</a>, calculators for heat sinks, beams and bolted joints.</p>
+    <div class="actions"><button class="go" id="pose" type="button" hidden>Stand up</button><a class="quiet" href="https://github.com/cobell206/cobell206.github.io/blob/main/skier.js">Code</a></div>
    </div>
   </section>
 

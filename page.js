@@ -26,7 +26,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
 addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue); still.addEventListener('change', queue); queue();
 
 // ---- the wind tunnel: built when it comes near, and only running while the picture itself is on screen
-const section = document.querySelector('.tunnel'), run = $('run'), poseButton = $('pose'), controls = document.querySelector('.controls');
+const section = document.querySelector('.tunnel'), run = $('run'), poseButton = $('pose');
 const text = $('tunnel-text'), stillText = 'A 2D airflow simulation. This browser can’t run it live, so this is a still.';
 let tunnel, failed = false, wanted = !still.matches, near = false, standing = false;
 function sync() {
@@ -35,7 +35,7 @@ function sync() {
   run.textContent = wanted ? 'Pause' : 'Play';
 }
 function fallBack() {                                         // no GPU support, or the context was lost: the picture stays
-  failed = true; section.classList.remove('live'); text.textContent = stillText; controls.hidden = true; tunnel?.pause();
+  failed = true; section.classList.remove('live'); text.textContent = stillText; run.hidden = poseButton.hidden = true; tunnel?.pause();
 }
 const latest = (entries) => entries[entries.length - 1];
 new IntersectionObserver((entries) => {
@@ -44,7 +44,7 @@ new IntersectionObserver((entries) => {
   if (!tunnel) { fallBack(); return; }
   $('air').addEventListener('tunnellost', fallBack);
   text.textContent = 'A 2D airflow simulation, running live in the browser. Standing up makes a bigger wake.';
-  controls.hidden = false;
+  run.hidden = poseButton.hidden = false;
   tunnel.run(still.matches ? 420 : 1).then(() => { if (!failed) section.classList.add('live'); });
   sync();
 }, { rootMargin: '120px' }).observe(section);
