@@ -14,6 +14,7 @@ the frame, suspension and driver geometry of my
 
 The model map stands a tower for each city in [City Performance](https://github.com/cobell206/city-performance). Its
 height is the city's 2024 spending per resident and its bands are what the money went to. Towers that would overlap are
-moved apart. The coastline is from [Natural Earth](https://www.naturalearthdata.com/).
+moved apart. Alaska and Hawaii are drawn in the Gulf at their own scales. The coastline is from
+[Natural Earth](https://www.naturalearthdata.com/).
 
 `heat-sink-designer/` redirects the old address of [Analysis Hub](https://github.com/cobell206/analysis-hub).
