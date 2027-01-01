@@ -12,4 +12,8 @@ The house and condo are captured from [Model Home](https://github.com/cobell206/
 the frame, suspension and driver geometry of my
 [Baja design tool](https://github.com/superdupercolin/sae-baja-simulation), with the wheels at full droop.
 
+The model map stands a tower for each city in [City Performance](https://github.com/cobell206/city-performance). Its
+height is the city's 2024 spending per resident and its bands are what the money went to. Towers that would overlap are
+moved apart. The coastline is from [Natural Earth](https://www.naturalearthdata.com/).
+
 `heat-sink-designer/` redirects the old address of [Analysis Hub](https://github.com/cobell206/analysis-hub).

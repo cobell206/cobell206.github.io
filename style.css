@@ -47,11 +47,13 @@ h1{font-family:"Familjen Grotesk","Familjen Fallback",sans-serif;font-size:min(2
 .model{display:block;transform:translate3d(calc(var(--mx)*9px),calc(var(--my)*6px),0)}
 .house{width:84%;margin:-9% 0 0 auto}
 .hero .card{position:absolute;left:0;bottom:clamp(2rem,8vw,8.5rem)}
-.condo,.hub{position:relative;padding-block:clamp(2.5rem,6vw,6rem)}
+.condo,.hub,.cities{position:relative;padding-block:clamp(2.5rem,6vw,6rem)}
 .condo .model{width:66%}
 .condo .card{position:absolute;right:0;bottom:clamp(4rem,10vw,9rem)}
 .hub .model{width:78%}
 .hub .card{position:absolute;right:0;bottom:clamp(2rem,5vw,4.5rem)}
+.cities .model{width:82%;margin-left:auto}
+.cities .card{position:absolute;left:0;bottom:clamp(0rem,calc(20vw - 14.5rem),4.5rem)}
 
 .baja{position:relative;padding-block:clamp(2rem,5vw,5rem)}
 .jump{position:relative;width:80%;margin-left:auto}
@@ -96,17 +98,18 @@ svg{width:1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round
 @media(prefers-reduced-motion:no-preference){dialog[open]{animation:rise .28s cubic-bezier(.2,.8,.3,1)}@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97)}}}
 
 @media(max-width:70rem){
- .house,.jump,.condo .model,.hub .model{width:100%}
- .hero .card,.condo .card,.baja .card,.hub .card,.tunnel .card{position:relative;inset:auto;width:min(34rem,88%);margin:-7% auto 0 0}
+ .house,.jump,.condo .model,.hub .model,.cities .model{width:100%}
+ .hero .card,.condo .card,.baja .card,.hub .card,.cities .card,.tunnel .card{position:relative;inset:auto;width:min(34rem,88%);margin:-7% auto 0 0}
  .condo .card,.hub .card{margin-inline:auto 0}
  .tunnel .card{margin:-9% 1.2rem 0 auto}
 }
 @media(max-width:48rem){
  body{font-size:1.0625rem}
  .hero{padding-top:4.6rem}
- .house,.jump,.condo .model,.hub .model{width:calc(100% + 6vw);margin-inline:-3vw}
+ .house,.jump,.condo .model,.hub .model,.cities .model{width:calc(100% + 6vw);margin-inline:-3vw}
  .house{margin-top:-5%}
- .hero .card,.condo .card,.baja .card,.hub .card,.tunnel .card{width:auto;margin:-8% 0 0}
+ .hero .card,.condo .card,.baja .card,.hub .card,.cities .card,.tunnel .card{width:auto;margin:-8% 0 0}
+ .cities .card{margin-top:1rem}
  .window{aspect-ratio:1.25;border-radius:1.6rem;margin-inline:.4rem}
  .early{grid-template-columns:1fr}
  .actions>*{flex:1;text-align:center;white-space:nowrap}
